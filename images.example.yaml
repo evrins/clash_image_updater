@@ -1,0 +1,23 @@
+output_dir: images
+auth_file: ""
+overwrite: true
+default_os: linux
+default_arch: amd64
+ssh:
+  enabled: false
+  host: 192.0.2.10
+  port: 22
+  user: root
+  password_env: SSH_PASSWORD
+  remote_dir: /tmp/docker-images
+  load_after_upload: true
+  docker_command: docker
+  insecure_ignore_host_key: true
+  timeout: 30s
+images:
+  - source: alpine
+    fetch_latest_tag: true
+    tag_prefix: "3."
+  - source: docker.io/library/busybox:1.36
+    tag: busybox:1.36
+    tar: busybox_1.36.tar
